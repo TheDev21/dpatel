@@ -33,14 +33,14 @@
   animation-name: wlgSnowScroll;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
-  opacity: 0.22;
+  opacity: 0.55;
 }
 @keyframes wlgSnowScroll {
   0% { transform: translateY(0); }
   100% { transform: translateY(50%); }
 }
 @media (max-width: 640px) {
-  .wlg-x-snow-col { width: 340px; background-size: 340px auto; opacity: 0.18; }
+  .wlg-x-snow-col { width: 340px; background-size: 340px auto; opacity: 0.45; }
 }
 
 @media (prefers-reduced-motion: reduce) {
