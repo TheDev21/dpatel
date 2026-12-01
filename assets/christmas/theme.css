@@ -1,0 +1,51 @@
+/* Weird Little Games -- Christmas seasonal layer.
+   Loaded by every page; only does anything when theme.js has set
+   data-theme="christmas" on <html> (Dec 1-31, or a manual preview
+   override). Safe to remove this file and its <link> tag at any time
+   to fully retire the theme -- nothing else depends on it.
+
+   No palette/variable override here on purpose, same lesson learned
+   from the Halloween layer: retinting --pink/--ink globally broke
+   legibility on pages that source their background/text from
+   different variables. Decorations only, every page's own colors and
+   contrast stay exactly as they already are.
+
+   Lights strip / sleigh / decoratable-tree rules are on hold until
+   clean (non-watermarked) art is available -- just snow for now. */
+
+#wlg-christmas-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* ---- falling snow (tiled texture, looped vertically) ---- */
+.wlg-x-snow-col {
+  position: absolute;
+  top: -100%;
+  width: 500px;
+  height: 200%;
+  background-image: url('/assets/christmas/img/snowflakes.png');
+  background-repeat: repeat;
+  background-size: 500px auto;
+  animation-name: wlgSnowScroll;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  opacity: 0.22;
+}
+@keyframes wlgSnowScroll {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(50%); }
+}
+@media (max-width: 640px) {
+  .wlg-x-snow-col { width: 340px; background-size: 340px auto; opacity: 0.18; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wlg-x-snow-col {
+    animation: none !important;
+    display: none !important;
+  }
+}
